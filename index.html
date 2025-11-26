@@ -1,0 +1,297 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SMP NEGERI 13 KOTA TANGERANG - Sekolah</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --primary:#0b63d6;
+      --muted:#6b7280;
+      --bg:#f4f7fb;
+      --card:#ffffff;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#102a43;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+
+    /* NAV */
+    header.site-nav{
+      position:sticky;top:0;z-index:60;background:rgba(255,255,255,0.82);backdrop-filter:blur(6px);
+      border-bottom:1px solid rgba(16,42,67,0.05);
+      box-shadow:0 6px 18px rgba(12,24,40,0.03);
+    }
+    .container{max-width:1200px;margin:0 auto;padding:0 20px}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{height:48px;width:48px;border-radius:8px;object-fit:cover}
+    nav.menu{display:flex;gap:14px;align-items:center}
+    nav.menu a{padding:8px 10px;border-radius:8px;color:var(--muted);font-weight:600}
+    nav.menu a:hover{color:var(--primary);background:rgba(11,99,214,0.06)}
+
+    /* hero */
+    .hero{padding:48px 0}
+    .hero-grid{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center}
+    .card{background:var(--card);padding:22px;border-radius:12px;box-shadow:0 10px 30px rgba(12,24,40,0.04)}
+    .hero h1{margin:0 0 8px;font-size:28px}
+    .hero p{margin:0 0 14px;color:var(--muted)}
+
+    /* quick links */
+    .quick{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
+    .quick .item{background:#f8fbff;padding:10px 12px;border-radius:10px;display:flex;gap:10px;align-items:center;min-width:140px;box-shadow:0 6px 18px rgba(12,24,40,0.02)}
+    .quick .icon{font-weight:700;color:var(--primary);font-size:18px}
+
+    /* sections */
+    section{padding:40px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+    .cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .news-card img{width:100%;height:160px;object-fit:cover;border-radius:8px;margin-bottom:10px}
+
+    /* gallery small preview */
+    .gallery-preview{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    .gallery-preview .g{border-radius:8px;overflow:hidden;cursor:pointer}
+    .gallery-preview img{width:100%;height:120px;object-fit:cover;display:block;transition:transform .45s}
+    .gallery-preview .g:hover img{transform:scale(1.06)}
+
+    /* footer */
+    footer{padding:26px 0;color:var(--muted);font-size:14px}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero-grid{grid-template-columns:1fr}
+      .cards-grid{grid-template-columns:repeat(2,1fr)}
+      .gallery-preview{grid-template-columns:repeat(2,1fr)}
+      nav.menu{display:none}
+    }
+    @media (max-width:560px){
+      .cards-grid{grid-template-columns:1fr}
+      .brand img{height:40px;width:40px}
+    }
+
+    /* reveal animations */
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+    .reveal.show{opacity:1;transform:none}
+
+    /* lightbox (shared) */
+    .lightbox{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(4,8,16,0.6);z-index:120;padding:18px}
+    .lightbox.show{display:flex}
+    .lightbox img{max-width:95%;max-height:92%;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+    .lb-close{position:absolute;top:18px;right:18px;background:white;padding:8px;border-radius:999px;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,0.06)}
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <header class="site-nav">
+    <div class="container">
+      <div class="nav-inner">
+        <div class="brand">
+          <img src="LOGO SEKOLAH.jpeg" alt="Logo Sekolah">
+          <div>
+            <div style="font-weight:700">SMP NEGERI 13</div>
+            <div style="font-size:13px;color:var(--muted)">Kota Tangerang</div>
+          </div>
+        </div>
+
+        <nav class="menu" role="navigation" aria-label="Main menu">
+          <a href="index.html">Profil</a>
+          <a href="VISI MISI.html">Visi & Misi</a>
+          <a href="PENGUMUMAN.html">Pengumuman</a>
+          <a href="NAMA GURU.html">Nama Guru</a>
+          <a href="Galeri.html">Galeri</a>
+          <a href="EKSKUL.html">Ekstrakurikuler</a>
+          <a href="#kontak" style="background:var(--primary);color:white;padding:8px 12px;border-radius:8px">Kontak</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="card reveal">
+          <h1>Selamat datang di SMP Negeri 13 Kota Tangerang</h1>
+          <p>
+Assalamu’alaikum Wr. Wb.
+Salam sejahtera untuk kita semua.
+
+Alhamdulillah, puji syukur kami panjatkan kehadirat Allah SWT atas limpahan rahmat serta karunia-Nya sehingga SMP Negeri 13 Tangerang dapat membangun kembali website sekolah yang bertujuan untuk mempermudah penyampaian informasi kepada seluruh warga sekolah mulai dari guru, tenaga kependidikan, peserta didik, orangtua/wali, alumni dan pihak-pihak terkait lainnya.
+
+Kami sadar sepenuhnya dalam rangka memajukan pendidikan di era 4.0 ini, sangat diperlukan berbagai sarana prasarana yang kondusif, kebutuhan berbagai informasi siswa, guru, orangtua maupun masyarakat, sehingga kami berusaha mewujudkan hal tersebut semaksimal mungkin.
+
+Kami selaku pimpinan sekolah mengucapkan terima kasih kepada tim website sekolah yang telah berusaha membangun kembali website SMP Negeri 13 Tangerang dengan alamat www.smpn13tangerang.sch.id sehingga segala kegiatan, fasilitas dan informasi terbaru di sekolah dapat langsung dibagikan kepada seluruh warga sekolah.
+
+Kami menyadari bahwa website sekolah ini, masih banyak kekurangan, oleh karena itu kepada seluruh warga sekolah dapat memberikan saran dan kritik yang membangun demi penyempurnaan tampilan, isi dan mutu dari website SMP Negeri 13 Tangerang ini.
+
+Akhirnya kami berharap bahwa website sekolah ini dapat menjawab atas kebutuhan informasi tentang SMP Negeri 13 Tangerang kepada seluruh warga sekolah. Terima kasih atas kerjasamanya, maju terus untuk mencapai SMP Negeri 13 Tangerang yang lebih baik lagi.
+
+Wassalamu’alaikum wr.wb.</p>
+
+<p>Kepala Sekolah.</p>
+
+          <div class="quick">
+            <div class="item"><div class="icon">🗓</div><div><strong>Agenda</strong><div style="font-size:13px;color:var(--muted)">Hari Guru Nasional 2025</div></div></div>
+            <div class="item"><div class="icon">📢</div><div><strong>Pengumuman</strong><div style="font-size:13px;color:var(--muted)">PPDB 2025</div></div></div>
+            <div class="item"><div class="icon">🏫</div><div><strong>Profil</strong><div style="font-size:13px;color:var(--muted)">Sejarah sekolah</div></div></div>
+          </div>
+        </div>
+
+        <aside class="card reveal" style="text-align:center">
+          <img src="c:\Users\ASLEB\Documents\Website Rafliano Eka Putra\WhatsApp Image 2025-11-25 at 23.32.29 (9).jpeg" alt="Banner" style="width:100%;border-radius:10px;display:block;margin-bottom:12px">
+          <a href="gallery.html" style="display:inline-block;padding:10px 12px;border-radius:8px;background:var(--primary);color:white;font-weight:600">Lihat Galeri</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PROFIL SINGKAT -->
+    <section id="profile">
+      <div class="section-head">
+        <h2>Profil Sekolah</h2>
+        <div style="color:var(--muted)">Sejarah singkat</div>
+      </div>
+      <div class="card reveal" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+        <div style="flex:1;min-width:220px">
+          <h3>Sejarah</h3>
+          <p style="color:var(--muted)">SMP NEGERI 13 TANGERANG merupakan salah satu sekolah jenjang SMP berstatus Negeri yang berada di wilayah Kec. Tangerang, Kota Tangerang, Banten. SMP NEGERI 13 TANGERANG didirikan pada tanggal 20 November 1985 dengan Nomor SK Pendirian 0594/0/1985 yang berada dalam naungan Kementerian Pendidikan dan Kebudayaan. Dalam kegiatan pembelajaran, sekolah yang memiliki 968 siswa ini dibimbing oleh 35 guru yang profesional di bidangnya. Kepala Sekolah SMP NEGERI 13 TANGERANG saat ini adalah Nandang Suwardi. Operator yang bertanggung jawab adalah Samsi.</p>
+        </div>
+        <div style="width:260px">
+          <img src="c:\Users\ASLEB\Documents\Website Rafliano Eka Putra\WhatsApp Image 2025-11-25 at 23.32.29 (8).jpeg" alt="Foto Sekolah" style="width:100%;border-radius:8px">
+        </div>
+      </div>
+    </section>
+
+    <!-- PENGUMUMAN / BERITA -->
+    <section id="pengumuman">
+      <div class="section-head">
+        <h2>Pengumuman</h2>
+        <a href="#" style="font-weight:600;color:var(--muted)">Lihat semua →</a>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card news-card reveal">
+          <img src="c:\Users\ASLEB\Documents\Website Rafliano Eka Putra\WhatsApp Image 2025-11-25 at 19.31.40.jpeg" alt="">
+          <h4 style="margin:6px 0">MPLS SMP NEGERI 13 KOTA TANGERANG</h4>
+          <p style="color:var(--muted);font-size:14px">14 Juli 2025</p>
+          <div style="margin-top:10px"><a href="#" style="padding:8px 10px;border-radius:8px;background:var(--primary);color:white;font-weight:600">Baca</a></div>
+        </article>
+
+        <article class="card news-card reveal">
+          <img src="c:\Users\ASLEB\Documents\Website Rafliano Eka Putra\WhatsApp Image 2025-11-25 at 19.31.39 (1).jpeg" alt="">
+          <h4 style="margin:6px 0">Bronze Medals</h4>
+          <p style="color:var(--muted);font-size:14px">05 Agustus 2025</p>
+          <div style="margin-top:10px"><a href="#" style="padding:8px 10px;border-radius:8px;border:1px;background:var(--primary);color:white;font-weight:600">Baca</a></div>
+        </article>
+
+        <article class="card news-card reveal">
+          <img src="c:\Users\ASLEB\Documents\Website Rafliano Eka Putra\WhatsApp Image 2025-11-25 at 23.32.29 (7).jpeg" alt="">
+          <h4 style="margin:6px 0">Peringatan HUT-RI 80 Di Galasta</h4>
+          <p style="color:var(--muted);font-size:14px">18</p>
+          <div style="margin-top:10px"><a href="#" style="padding:8px 10px;border-radius:8px;background:var(--primary);color:white;font-weight:600">Baca</a></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- GALLERY PREVIEW -->
+    <section>
+      <div class="section-head">
+        <h2>Galeri Foto</h2>
+        <a href="gallery.html" style="font-weight:600;color:var(--muted)">Lihat semua galeri →</a>
+      </div>
+
+      <div class="gallery-preview reveal">
+        <div class="g" data-full="https://via.placeholder.com/1200x800.png?text=Foto+1"><img src="c:\Users\ASLEB\Documents\Website Rafliano Eka Putra\WhatsApp Image 2025-11-25 at 23.32.27 (1).jpeg" alt=""></div>
+        <div class="g" data-full="https://via.placeholder.com/1200x800.png?text=Foto+2"><img src="c:\Users\ASLEB\Documents\Website Rafliano Eka Putra\WhatsApp Image 2025-11-25 at 23.32.27 (2).jpeg" alt=""></div>
+        <div class="g" data-full="https://via.placeholder.com/1200x800.png?text=Foto+3"><img src="c:\Users\ASLEB\Documents\Website Rafliano Eka Putra\WhatsApp Image 2025-11-25 at 23.32.27 (3).jpeg" alt=""></div>
+        <div class="g" data-full="https://via.placeholder.com/1200x800.png?text=Foto+4"><img src="c:\Users\ASLEB\Documents\Website Rafliano Eka Putra\WhatsApp Image 2025-11-25 at 23.32.27 (4).jpeg" alt=""></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="kontak">
+      <div class="section-head">
+        <h2>Kontak</h2>
+        <div style="color:var(--muted)">Hubungi kami</div>
+      </div>
+
+      <div class="card reveal" style="display:flex;gap:16px;flex-wrap:wrap">
+        <div style="flex:1;min-width:220px">
+          <h4>Alamat</h4>
+          <p style="color:var(--muted)">Jl. Perintis Kemerdekaan I No.3 7 3, RT.007/RW.003, Babakan, Kec. Tangerang, Kota Tangerang, Banten 15118</p>
+
+          <h4>Telepon</h4>
+          <p style="color:var(--muted)">(021) 531890</p>
+        </div>
+
+        <form style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:8px">
+          <input placeholder="Nama" style="padding:10px;border-radius:8px;border:1px solid #e9f1ff"/>
+          <input placeholder="Email" style="padding:10px;border-radius:8px;border:1px solid #e9f1ff"/>
+          <textarea placeholder="Pesan" rows="4" style="padding:10px;border-radius:8px;border:1px solid #e9f1ff"></textarea>
+          <button type="button" style="padding:10px;border-radius:8px;background:var(--primary);color:white;border:none;cursor:pointer">Kirim</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+          <div>
+            <strong>SMP NEGERI 13 KOTA TANGERANG</strong>
+            <div style="color:var(--muted);margin-top:6px">Hak cipta © <span id="year"></span> — Semua hak dilindungi</div>
+          </div>
+
+          <div style="color:var(--muted)">Email: info@smpn13tangerang.sch.id • Telepon: (021) 0000-0000</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- lightbox -->
+  <div class="lightbox" id="lightbox">
+    <div class="lb-close" id="lbClose">✕</div>
+    <img id="lbImg" src="" alt="full">
+  </div>
+
+  <script>
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // reveal on scroll
+    const rev = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries, o) => {
+      entries.forEach(e => {
+        if(e.isIntersecting){ e.target.classList.add('show'); o.unobserve(e.target); }
+      });
+    },{threshold:0.12});
+    rev.forEach(r => obs.observe(r));
+
+    // lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbClose = document.getElementById('lbClose');
+    document.querySelectorAll('.gallery-preview .g, .g').forEach(el=>{
+      el.addEventListener('click', ()=> {
+        lbImg.src = el.getAttribute('data-full') || el.querySelector('img').src;
+        lightbox.classList.add('show');
+      });
+    });
+    lbClose.addEventListener('click', ()=> { lightbox.classList.remove('show'); lbImg.src=''; });
+    lightbox.addEventListener('click', e => { if(e.target === lightbox){ lightbox.classList.remove('show'); lbImg.src=''; } });
+
+    // Smooth anchor scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const trg = document.querySelector(a.getAttribute('href'));
+        if(trg) trg.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+  </script>
+</body>
+</html>
